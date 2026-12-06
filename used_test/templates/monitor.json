@@ -1,0 +1,75 @@
+{
+  "category": "모니터",
+  "aliases": ["모니터", "디스플레이", "화면"],
+  "fields": [
+    {
+      "key": "budget_max",
+      "label": "예산 상한(원)",
+      "required": true,
+      "type": "hard",
+      "ask_hint": "예산을 얼마까지 생각하는지 (숫자 원 단위로 저장)",
+      "map": {}
+    },
+    {
+      "key": "connection",
+      "label": "연결 방식(포트)",
+      "required": true,
+      "type": "hard",
+      "ask_hint": "노트북 옆면이나 뒷면에 어떤 구멍이 있는지. 모르면 노트북 모델명을 물어본다",
+      "map": {
+        "충전기 꽂는 곳과 비슷한 작고 납작한 구멍": "USB-C",
+        "TV 연결할 때 쓰는 납작한 네모 구멍": "HDMI",
+        "모르겠음": "확인 필요(노트북 모델명 요청)"
+      }
+    },
+    {
+      "key": "size_inch",
+      "label": "화면 크기(인치)",
+      "required": true,
+      "type": "hard",
+      "ask_hint": "어디에 둘지, 책상 크기, 들고 다닐 건지",
+      "map": {
+        "들고 다니고 싶음": "13~16인치 휴대용",
+        "책상에 보통 크기": "24~27인치",
+        "넓게 쓰고 싶음": "32인치 이상 또는 울트라와이드"
+      }
+    },
+    {
+      "key": "resolution",
+      "label": "해상도",
+      "required": false,
+      "type": "soft",
+      "ask_hint": "글자와 화면이 얼마나 또렷했으면 하는지",
+      "map": {
+        "문서나 인터넷 정도": "FHD(1920x1080)",
+        "또렷하게": "QHD(2560x1440) 이상",
+        "사진이나 영상 편집": "4K(3840x2160)"
+      }
+    },
+    {
+      "key": "usage",
+      "label": "주 용도",
+      "required": false,
+      "type": "soft",
+      "ask_hint": "문서, 영상 시청, 게임, 코딩 등",
+      "map": {}
+    },
+    {
+      "key": "speaker",
+      "label": "스피커 내장",
+      "required": false,
+      "type": "soft",
+      "ask_hint": "모니터에서 소리도 나왔으면 하는지",
+      "map": {"소리도 나왔으면": "스피커 내장", "상관없음": "무관"}
+    },
+    {
+      "key": "portable",
+      "label": "휴대성(무게)",
+      "required": false,
+      "type": "soft",
+      "ask_hint": "가볍게 들고 다닐 필요가 있는지",
+      "map": {}
+    }
+  ],
+  "exclude_keywords": ["모니터암", "거치대", "홀더", "젠더", "케이블", "허브", "도크", "어댑터", "스탠드", "필름", "보호"]
+}

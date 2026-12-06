@@ -1,0 +1,9 @@
+google-adk==2.15.1
+google-genai==2.34.0
+mcp==2.3.0
+fastapi==0.165.1
+starlette==1.10.0
+uvicorn==0.55.0
+pydantic==2.14.4
+httpx==0.29.0
+python-dotenv==1.2.4
