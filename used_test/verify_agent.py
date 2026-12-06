@@ -63,7 +63,7 @@ Goal: find what real buyers check when choosing this product, from buying guides
    - criteria: 4 to 7 items that the retrieved pages actually mention, most important first. Write in easy Korean for a beginner.
      name: short easy name with the technical term in parentheses if any (예: "빨아들이는 힘 (흡입력)").
      why: one short line on why it matters, based on the pages.
-     easy_question: a plain-language question to ask the buyer (no jargon).
+     easy_question: a plain-language question about the BUYER'S SITUATION (where/when/how often/how much/what is inconvenient), with 3-4 short answer options in parentheses. NEVER ask whether a feature is important, whether they want it, or whether the product performs well (bad: "흡입력이 중요한가요?", "잘 빨려 들어가나요?"; good: "털이 주로 어디에 쌓이나요? (장판 / 카펫 / 소파·침구 / 골고루)").
    - sources: the URLs of the pages you actually used.
    - Never add a criterion that the pages do not mention. If nothing useful is found, return {"category": ..., "criteria": [], "sources": []}.
 

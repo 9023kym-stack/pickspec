@@ -1,0 +1,12 @@
+.env
+*.env
+.venv/
+__pycache__/
+*.bak_*
+*.csv
+*.log
+sessions.db
+history/
+used_test/spec_cache/
+used_test/.adk/
+.git/

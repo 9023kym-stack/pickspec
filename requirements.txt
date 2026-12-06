@@ -7,3 +7,5 @@ uvicorn==0.55.0
 pydantic==2.14.4
 httpx==0.29.0
 python-dotenv==1.2.4
+aiosqlite==0.22.1
+google-cloud-firestore==2.28.0
