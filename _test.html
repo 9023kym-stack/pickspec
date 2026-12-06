@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>PickSpec 서버 테스트</title>
+<style>body{font-family:sans-serif;display:flex;gap:24px;padding:16px}#chat{flex:1}#side{flex:1}.m{white-space:pre-wrap;padding:8px;margin:6px 0;border-radius:8px}.user{background:#dde}.ai{background:#eee}pre{white-space:pre-wrap;font-size:12px;background:#f7f7f7;padding:8px}</style></head>
+<body><div id="chat"><h3>서버 테스트 (디자인 전 임시 화면)</h3><div id="log"></div><div id="ld" hidden>매물을 찾고 있어요… (20~40초)</div>
+<input id="t" style="width:70%" placeholder="말해 보세요"><button onclick="onSend(document.getElementById('t').value);document.getElementById('t').value=''">보내기</button>
+<button onclick="onMore()">더 보기</button></div>
+<div id="side"><h4>주문서</h4><pre id="spec"></pre><h4>시세</h4><pre id="market"></pre><h4>카드</h4><pre id="cards"></pre><h4>더보기</h4><pre id="more"></pre></div>
+<script>
+function addMessage(r,t){const d=document.createElement('div');d.className='m '+r;d.textContent=t;document.getElementById('log').appendChild(d);}
+function setLoading(b){document.getElementById('ld').hidden=!b;}
+function renderSpec(s){document.getElementById('spec').textContent=JSON.stringify(s,null,1);}
+function renderMarket(s){document.getElementById('market').textContent=JSON.stringify(s,null,1);}
+function renderCards(c){document.getElementById('cards').textContent=JSON.stringify(c,null,1);}
+function renderMore(i,r){document.getElementById('more').textContent='남은 개수 '+r+'\n'+JSON.stringify(i,null,1);}
+</script><script src="api.js"></script></body></html>

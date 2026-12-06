@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>픽스펙 PICKSPEC — 잘 몰라도, 잘 살 수 있도록.</title>
+  <meta name="description" content="사고 싶은 물건을 평소 말로 입력하면, 번개장터 실제 중고 매물을 찾아 사양을 확인하고 근거와 함께 추천합니다." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%226%22%20fill%3D%22%23FFD400%22/%3E%3Cpath%20d%3D%22M20%2021v-2c0-7%2024-7%2024%200v2%22%20fill%3D%22none%22%20stroke%3D%22%23222222%22%20stroke-width%3D%223.5%22/%3E%3Cpath%20d%3D%22M14%2020h36l5%2038H9z%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2225%22%20width%3D%2236%22%20height%3D%221.6%22%20fill%3D%22%23FFD400%22/%3E%3Crect%20x%3D%2219%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%228%22%20fill%3D%22%23FFD400%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%228%22%20fill%3D%22%23FFD400%22/%3E%3Cpath%20d%3D%22M15%2037h22v5a11%2011%200%200%201-22%200z%22%20fill%3D%22%23FFD400%22/%3E%3Crect%20x%3D%2223.5%22%20y%3D%2251%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23FFD400%22/%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2248.5%22%20r%3D%2212%22%20fill%3D%22%2300A040%22%20stroke%3D%22%23FFD400%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M42.5%2048.5l4.5%204.5%208-8.5%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223.5%22/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="픽스펙 처음으로">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#FFD400"/><path d="M20 21v-2c0-7 24-7 24 0v2" fill="none" stroke="#222222" stroke-width="3.5"/><path d="M14 20h36l5 38H9z" fill="#222222"/><rect x="14" y="25" width="36" height="1.6" fill="#FFD400"/><rect x="19" y="30" width="5" height="8" fill="#FFD400"/><rect x="28" y="30" width="5" height="8" fill="#FFD400"/><path d="M15 37h22v5a11 11 0 0 1-22 0z" fill="#FFD400"/><rect x="23.5" y="51" width="5" height="5" fill="#FFD400"/><circle cx="48.5" cy="48.5" r="12" fill="#00A040" stroke="#FFD400" stroke-width="3"/><path d="M42.5 48.5l4.5 4.5 8-8.5" fill="none" stroke="#FFFFFF" stroke-width="3.5"/></svg>
+      <span class="brand-name">픽스펙<small class="brand-en">PICKSPEC</small></span>
+    </a>
+    <div class="topbar-note">
+      <span class="topbar-desc">번개장터 실제 매물 · 사양 확인</span>
+      <span class="demo-tag" id="demoTag">예시 데이터</span>
+      <button type="button" class="history-btn" onclick="window.pickspecOpenHistory && pickspecOpenHistory()">대화 기록</button>
+      <button type="button" class="new-chat-btn" onclick="window.gollajumNewChat && gollajumNewChat()">새 대화</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <!-- 왼쪽: 채팅 -->
+    <section class="chat" aria-label="픽스펙과 대화">
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="chat-intro" id="chatIntro">
+          <p class="intro-slogan">잘 몰라도, 잘 살 수 있도록.</p>
+          <h1>사고 싶은 물건을<br />평소 말로 입력하세요</h1>
+          <p>사양은 몰라도 됩니다. 쓰는 상황과 예산만 적으면 번개장터 실제 매물을 찾아 조건에 맞는지 확인합니다.</p>
+          <div class="examples" id="examples">
+            <p class="examples-label">입력 예시</p>
+            <button type="button" class="example-btn" data-example="노트북에 연결할 모니터 10만 원 안에서">
+              노트북에 연결할 모니터 10만 원 안에서
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="example-btn" data-example="자취방 청소기, 고양이 키워요">
+              자취방 청소기, 고양이 키워요
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="example-btn" data-example="과제용 가벼운 노트북 50만 원">
+              과제용 가벼운 노트북 50만 원
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <label for="chatInput" class="sr-only">원하는 물건 말하기</label>
+        <div class="composer-box">
+          <textarea id="chatInput" rows="1" placeholder="예) 조용한 청소기 15만 원"></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" disabled>
+            보내기
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="composer-hint"><kbd>Enter</kbd> 보내기 · <kbd>Shift</kbd>+<kbd>Enter</kbd> 줄바꿈</p>
+      </form>
+    </section>
+
+    <!-- 오른쪽: 결과판 -->
+    <section class="board" id="board" aria-label="추천 결과">
+      <div class="board-inner">
+
+        <!-- 아직 아무것도 묻지 않았을 때 -->
+        <div class="idle" id="idle">
+          <h2>추천 결과</h2>
+          <p>입력한 내용을 조건으로 정리하고, 지금 올라온 매물 중 조건에 맞는 것을 근거와 함께 보여 줍니다.</p>
+          <ol class="how">
+            <li>
+              <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h7M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <div><strong>1. 조건 정리</strong><span>품목 · 예산 · 꼭 필요한 조건</span></div>
+            </li>
+            <li>
+              <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <div><strong>2. 실제 매물 검색</strong><span>번개장터 현재 매물 · 시세</span></div>
+            </li>
+            <li>
+              <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>3. 사양 확인</strong><span>조건마다 충족 · 불충족 · 확인 불가와 근거 (공식 출처 우선)</span></div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 로딩 스켈레톤 -->
+        <div class="skeleton" id="skeleton" hidden aria-hidden="true">
+          <div class="panel"><div class="sk" style="height:18px;width:30%"></div><div class="sk" style="height:14px;width:70%;margin-top:16px"></div><div class="sk" style="height:14px;width:55%;margin-top:10px"></div></div>
+          <div class="sk-card"><div class="sk" style="aspect-ratio:1"></div><div class="sk-lines"><div class="sk" style="height:14px;width:30%"></div><div class="sk" style="height:18px;width:85%"></div><div class="sk" style="height:24px;width:40%"></div></div></div>
+          <div class="sk-card"><div class="sk" style="aspect-ratio:1"></div><div class="sk-lines"><div class="sk" style="height:14px;width:30%"></div><div class="sk" style="height:18px;width:75%"></div><div class="sk" style="height:24px;width:35%"></div></div></div>
+        </div>
+
+        <!-- 1. 주문서 요약 -->
+        <section class="panel" id="specPanel" hidden aria-labelledby="specTitle">
+          <div class="section-title"><h2 id="specTitle">정리한 조건</h2><small>틀리면 채팅으로 고쳐 주세요</small></div>
+          <div id="spec"></div>
+        </section>
+
+        <!-- 2. 시세 안내 -->
+        <section class="panel" id="marketPanel" hidden aria-labelledby="marketTitle">
+          <div class="section-title"><h2 id="marketTitle">지금 시세</h2></div>
+          <div id="market" class="market"></div>
+        </section>
+
+        <!-- 3. 추천 카드 -->
+        <section id="cardsSection" hidden aria-labelledby="cardsTitle">
+          <div class="section-title"><h2 id="cardsTitle">추천 매물</h2><small id="cardsCount"></small></div>
+          <div class="cards" id="cards"></div>
+        </section>
+
+        <!-- 결과 없음 -->
+        <div class="empty" id="empty" hidden>
+          <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4M8.5 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h2>조건에 맞는 매물을 못 찾았어요</h2>
+          <p>지금 올라온 매물 중에는 꼭 필요한 조건을 모두 갖춘 게 없어요. 조건을 조금 풀어 보면 찾을 수 있을지도 몰라요.</p>
+          <div class="empty-tips">
+            <button type="button" class="tip-btn" data-example="예산을 5만 원 정도 올려서 다시 찾아줘">예산 5만 원 올려보기</button>
+            <button type="button" class="tip-btn" data-example="꼭 필요한 조건 하나는 빼고 다시 찾아줘">조건 하나 빼보기</button>
+          </div>
+        </div>
+
+        <!-- 4. 더 보기 -->
+        <section id="moreSection" hidden aria-label="조건에 맞는 다른 매물">
+          <ul class="more-list" id="moreList"></ul>
+          <button type="button" class="more-btn" id="moreBtn" style="margin-top:12px">
+            <span id="moreBtnText">조건에 맞는 매물 더 보기</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script src="api.js"></script>
+</body>
+</html>

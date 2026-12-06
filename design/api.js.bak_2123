@@ -1,0 +1,58 @@
+// 골라줌 AI: 화면(app.js)의 onSend/onMore를 실제 에이전트 서버(/api/chat, /api/more)로 연결한다.
+// index.html에서 app.js 다음에 <script src="api.js"></script> 로 불러온다.
+(function () {
+  let sessionId = null;
+  // 실제 서버에 연결됐으니 '예시 데이터' 표시를 숨긴다.
+  const tag = document.getElementById('demoTag');
+  if (tag) tag.hidden = true;
+  let busy = false;
+
+  function apply(data) {
+    if (data.reply) addMessage('ai', data.reply);
+    if (typeof renderSpec === 'function' && data.spec) renderSpec(data.spec);
+    if (typeof renderMarket === 'function') renderMarket(data.market || null);
+    if (typeof renderCards === 'function' && data.cards && data.cards.length) renderCards(data.cards);
+  }
+
+  async function post(url, body) {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({ error: '서버 응답을 읽지 못했어요.' }));
+    if (!res.ok || data.error) throw new Error(data.error || '잠시 문제가 생겼어요.');
+    return data;
+  }
+
+  window.onSend = async function (text) {
+    text = (text || '').trim();
+    if (!text || busy) return;
+    busy = true;
+    addMessage('user', text);
+    setLoading(true);
+    try {
+      const data = await post('/api/chat', { text, session_id: sessionId });
+      sessionId = data.session_id;
+      apply(data);
+      if (typeof renderMore === 'function') renderMore([], data.remaining || 0);
+    } catch (e) {
+      addMessage('ai', e.message);
+    } finally {
+      setLoading(false);
+      busy = false;
+    }
+  };
+
+  window.onMore = async function () {
+    if (!sessionId || busy) return;
+    busy = true;
+    setLoading(true);
+    try {
+      const data = await post('/api/more', { session_id: sessionId });
+      if (data.reply) addMessage('ai', data.reply);
+      if (typeof renderMore === 'function') renderMore(data.items || [], data.remaining || 0);
+    } catch (e) {
+      addMessage('ai', e.message);
+    } finally {
+      setLoading(false);
+      busy = false;
+    }
+  };
+})();

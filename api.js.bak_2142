@@ -1,0 +1,82 @@
+// 골라줌 AI: 화면(app.js)의 onSend/onMore를 실제 에이전트 서버(/api/chat, /api/more)로 연결한다.
+// index.html에서 app.js 다음에 <script src="api.js"></script> 로 불러온다.
+(function () {
+  const KEY = 'gollajum_session';
+  let sessionId = null;
+  try { sessionId = localStorage.getItem(KEY); } catch (e) { sessionId = null; }
+  function saveSession(id) { sessionId = id; try { id ? localStorage.setItem(KEY, id) : localStorage.removeItem(KEY); } catch (e) {} }
+  // 실제 서버에 연결됐으니 '예시 데이터' 표시를 숨긴다.
+  const tag = document.getElementById('demoTag');
+  if (tag) tag.hidden = true;
+  let busy = false;
+
+  function apply(data) {
+    if (data.reply) addMessage('ai', data.reply);
+    if (typeof renderSpec === 'function' && data.spec) renderSpec(data.spec);
+    if (typeof renderMarket === 'function') renderMarket(data.market || null);
+    if (typeof renderCards === 'function' && data.cards && data.cards.length) renderCards(data.cards);
+  }
+
+  async function post(url, body) {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({ error: '서버 응답을 읽지 못했어요.' }));
+    if (!res.ok || data.error) throw new Error(data.error || '잠시 문제가 생겼어요.');
+    return data;
+  }
+
+  window.onSend = async function (text) {
+    text = (text || '').trim();
+    if (!text || busy) return;
+    busy = true;
+    addMessage('user', text);
+    setLoading(true);
+    try {
+      const data = await post('/api/chat', { text, session_id: sessionId });
+      saveSession(data.session_id);
+      apply(data);
+      if (typeof renderMore === 'function') renderMore(data.more_items || [], data.remaining || 0);
+    } catch (e) {
+      addMessage('ai', e.message);
+    } finally {
+      setLoading(false);
+      busy = false;
+    }
+  };
+
+  window.onMore = async function () {
+    if (!sessionId || busy) return;
+    busy = true;
+    setLoading(true);
+    try {
+      const data = await post('/api/more', { session_id: sessionId });
+      if (data.reply) addMessage('ai', data.reply);
+      if (typeof renderMore === 'function') renderMore(data.items || [], data.remaining || 0);
+    } catch (e) {
+      addMessage('ai', e.message);
+    } finally {
+      setLoading(false);
+      busy = false;
+    }
+  };
+  // 새로고침하면 서버에서 지난 대화와 결과판을 다시 불러온다.
+  window.addEventListener('DOMContentLoaded', restore);
+  if (document.readyState !== 'loading') restore();
+  let restored = false;
+  async function restore() {
+    if (restored || !sessionId) return;
+    restored = true;
+    try {
+      const res = await fetch('/api/session/' + encodeURIComponent(sessionId));
+      if (!res.ok) { saveSession(null); return; }   // 서버를 다시 켜면 이전 대화는 사라짐
+      const data = await res.json();
+      (data.messages || []).forEach((m) => addMessage(m.role, m.text));
+      if (typeof renderSpec === 'function' && data.spec) renderSpec(data.spec);
+      if (typeof renderMarket === 'function') renderMarket(data.market || null);
+      if (typeof renderCards === 'function' && data.cards && data.cards.length) renderCards(data.cards);
+      if (typeof renderMore === 'function' && data.cards && data.cards.length) renderMore(data.more_items || [], data.remaining || 0);
+    } catch (e) { /* 불러오기 실패 시 새 대화로 시작 */ }
+  }
+
+  // 처음부터 다시 하고 싶을 때: 브라우저 콘솔이나 버튼에서 gollajumNewChat() 호출
+  window.gollajumNewChat = function () { saveSession(null); location.reload(); };
+})();
