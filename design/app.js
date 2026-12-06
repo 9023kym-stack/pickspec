@@ -57,7 +57,7 @@ const ICON = {
   done: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   photo: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-  ai: '<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--c-brand)"/><circle cx="12.5" cy="12.5" r="6" fill="none" stroke="var(--c-on-brand)" stroke-width="2.4"/><path d="M17 17l4.5 4.5" stroke="var(--c-on-brand)" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  ai: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#FFD400"/><path d="M20 21v-2c0-7 24-7 24 0v2" fill="none" stroke="#222222" stroke-width="3.5"/><path d="M14 20h36l5 38H9z" fill="#222222"/><rect x="14" y="25" width="36" height="1.6" fill="#FFD400"/><rect x="19" y="30" width="5" height="8" fill="#FFD400"/><rect x="28" y="30" width="5" height="8" fill="#FFD400"/><path d="M15 37h22v5a11 11 0 0 1-22 0z" fill="#FFD400"/><rect x="23.5" y="51" width="5" height="5" fill="#FFD400"/><circle cx="48.5" cy="48.5" r="12" fill="#00A040" stroke="#FFD400" stroke-width="3"/><path d="M42.5 48.5l4.5 4.5 8-8.5" fill="none" stroke="#FFFFFF" stroke-width="3.5"/></svg>',
 };
 
 const STATUS_TEXT = { met: "충족", unmet: "불충족", unknown: "확인 불가" };
@@ -219,7 +219,7 @@ function setLoading(isLoading) {
     el.skeleton.hidden = false;
 
     // 채팅: 로딩 말풍선
-    const steps = ["원하시는 조건 정리", "번개장터 매물 검색", "공식 스펙과 대조", "추천 이유 정리"];
+    const steps = ["조건 정리", "번개장터 매물 검색", "사양 확인", "추천 이유 정리"];
     const node = document.createElement("div");
     node.className = "msg msg-ai";
     node.setAttribute("aria-busy", "true");

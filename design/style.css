@@ -4,8 +4,9 @@
    ========================================================= */
 :root {
   /* 글꼴 */
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-    system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 실용주의: 컴퓨터에 원래 있는 익숙한 글꼴 (윈도우 맑은 고딕, 맥 애플 SD 고딕) */
+  --font-sans: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR",
+    system-ui, -apple-system, sans-serif;
 
   /* 글자 크기 (고정 rem 스케일, 본문 16px 기준, 비율 ~1.2) */
   --fs-xs: 0.75rem;
@@ -14,7 +15,7 @@
   --fs-lg: 1.125rem;
   --fs-xl: 1.3125rem;
   --fs-2xl: 1.625rem;
-  --fs-price: 1.875rem;
+  --fs-price: 2.125rem;
 
   /* 굵기 */
   --fw-regular: 400;
@@ -24,76 +25,76 @@
   --fw-heavy: 800;
 
   /* ── 포인트: 노랑 (헤더·주요 버튼·배지·강조에만) ── */
-  --c-primary: #fcd535;
-  --c-primary-active: #f0b90b;
-  --c-primary-soft: #fff6d1;
-  --c-primary-line: #f2d56b;
-  --c-on-primary: #181a20;       /* 노란 바탕 위 글씨는 항상 검정 */
+  --c-primary: #FFD400;
+  --c-primary-active: #F0CC1F;
+  --c-primary-soft: #F5F5F5;
+  --c-primary-line: #FFD400;
+  --c-on-primary: #222222;       /* 노란 바탕 위 글씨는 항상 검정 */
 
   /* ── 헤더 (검정 띠) ── */
-  --c-header: #181a20;
-  --c-header-line: #2b3139;
-  --c-on-header: #ffffff;
-  --c-on-header-muted: #a9b0bb;
+  --c-header: #222222;
+  --c-header-line: #222222;
+  --c-on-header: #FFFFFF;
+  --c-on-header-muted: #D9D9D9;
 
   /* ── 바탕·면: 흰색/아이보리 ── */
-  --c-bg: #f5f5f5;
-  --c-surface: #ffffff;
-  --c-surface-2: #f7f7f7;
-  --c-surface-3: #eceef1;
-  --c-ivory: #fdfaf1;
-  --c-line: #eaecef;
-  --c-line-strong: #cdd1d6;
+  --c-bg: #FFFFFF;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F5F5F5;
+  --c-surface-3: #F5F5F5;
+  --c-ivory: #F5F5F5;
+  --c-line: #D9D9D9;
+  --c-line-strong: #D9D9D9;
 
   /* ── 글자: 검정 중심 ── */
-  --c-ink: #181a20;
-  --c-ink-2: #474d57;
-  --c-ink-3: #6b7280;
+  --c-ink: #222222;
+  --c-ink-2: #222222;
+  --c-ink-3: #777777;
 
   /* ── 브랜드 = 검정 (글자 강조·선택·포커스). 노랑은 --c-primary ── */
-  --c-brand: #181a20;
-  --c-brand-strong: #000000;
+  --c-brand: #222222;
+  --c-brand-strong: #222222;
   --c-brand-soft: var(--c-primary-soft);
   --c-brand-line: var(--c-primary-line);
   --c-on-brand: #ffffff;
 
   /* ── 상태 (흰 바탕에서 읽히게 진하게) ── */
-  --c-met: #067a4f;
-  --c-met-soft: #e6f7ef;
-  --c-unmet: #c8253f;
-  --c-unmet-soft: #fdecef;
-  --c-unknown: #8a5a00;
-  --c-unknown-soft: #fff3d6;
-  --c-unknown-line: #f0d48a;
+  --c-met: #00A040;
+  --c-met-soft: #F5F5F5;
+  --c-unmet: #E60012;
+  --c-unmet-soft: #F5F5F5;
+  --c-unknown: #777777;
+  --c-unknown-soft: #F5F5F5;
+  --c-unknown-line: #D9D9D9;
 
   /* ── 주의 ── */
-  --c-caution: #8a5a00;
-  --c-caution-soft: #fffaeb;
-  --c-caution-line: #f3e1a8;
+  --c-caution: #222222;
+  --c-caution-soft: #F5F5F5;
+  --c-caution-line: #F5F5F5;
 
   /* ── 시세 막대 ── */
   --c-range-band: var(--c-primary);
 
-  /* ── 둥글기: 작고 단정하게 ── */
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 12px;
-  --r-pill: 999px;
+  /* ── 둥글기: 단순한 사각형 (세련됨보다 익숙함) ── */
+  --r-xs: 2px;
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --r-pill: 3px;
 
   /* 간격 (4px 단위) */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-5: 20px;
-  --sp-6: 24px;
-  --sp-8: 32px;
-  --sp-10: 40px;
+  --sp-4: 14px;
+  --sp-5: 16px;
+  --sp-6: 18px;
+  --sp-8: 24px;
+  --sp-10: 28px;
 
   /* 그림자 */
-  --shadow-sm: 0 1px 2px rgb(24 26 32 / 0.06);
-  --shadow-md: 0 2px 6px rgb(24 26 32 / 0.05), 0 8px 24px rgb(24 26 32 / 0.06);
+  --shadow-sm: none;
+  --shadow-md: 0 1px 2px rgb(24 26 32 / 0.06);
 
   /* 움직임 */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -115,7 +116,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--fs-md);
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--c-ink);
   background: var(--c-bg);
   word-break: keep-all;
@@ -813,3 +814,71 @@ kbd {
 .history-del{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#aaa;cursor:pointer;font-size:12px;padding:4px}
 .history-del:hover{color:#d33}
 .history-empty{font-size:13px;color:#888;padding:12px}
+
+/* ===== 실용주의 디자인 (2026-12-06): 세련됨보다 익숙함, 심미성보다 전달력 ===== */
+body { font-size: 15px; }
+.card, .more-card, .panel, .spec-panel, .market-panel { border: 1px solid var(--c-line-strong); }
+.price, .card-price { font-weight: 800; letter-spacing: -0.02em; }
+.history-panel, .history-new, .history-item, .history-btn { border-radius: 3px; }
+
+/* ===== 색상 H안 (2026-12-06 투표): 흰 바탕 + 검정 띠 + 노랑 5% · 색마다 역할 하나 ===== */
+/* 상태: 충족=초록, 불충족=빨강, 확인 불가=진회색 (색을 채운 태그) */
+.status-met { color: #FFFFFF; background: #00A040; }
+.status-unmet { color: #FFFFFF; background: #E60012; }
+.status-unknown { color: #FFFFFF; background: #777777; }
+/* 1순위 배지와 핵심 버튼: 검정 바탕 + 노랑 글씨 */
+.badge { background: #222222; color: #FFD400; }
+.badge.is-soft { background: #F5F5F5; color: #222222; border: 1px solid #D9D9D9; }
+.go-btn { background: #222222; color: #FFD400; border-radius: 2px; }
+.go-btn:hover { background: #000000; }
+/* 주의: 연회색 바탕 + 왼쪽 노랑 줄 */
+.caution { background: #F5F5F5; border: 0; border-left: 3px solid #FFD400; border-radius: 0; }
+.caution strong, .caution svg { color: #222222; }
+.copy-btn.is-copied { background: #F5F5F5; color: #00A040; }
+/* 흰 바탕 위 노랑 글씨는 안 읽히므로 슬로건은 노랑 형광 띠로 */
+.intro-slogan { color: #222222; background: #FFD400; display: inline-block; padding: 1px 6px; }
+.history-panel { color: #222222; }
+.history-item.is-current { background: #F5F5F5; border-left: 3px solid #FFD400; border-radius: 0; }
+.history-new { background: #222222; color: #FFD400; border-radius: 2px; }
+
+/* === K안: 노랑(브랜드) + 파랑(사용자 입력·누르는 것) — 2026-12-06 21:58 === */
+.msg-user .bubble { background: #0050FF; color: #FFFFFF; border: 0; }
+.msg-ai .bubble { background: #F5F5F5; border: 0; border-left: 3px solid #FFD400; border-radius: 0; }
+.how-icon { background: #FFD400; color: #222222; border: 0; border-radius: 0; }
+.send-btn { background: #0050FF; color: #FFFFFF; border-radius: 2px; }
+.send-btn:hover { background: #0040CC; }
+.send-btn:disabled { background: #D9D9D9; color: #777777; }
+.go-btn { background: #0050FF; color: #FFFFFF; }
+.go-btn:hover { background: #0040CC; }
+.guide-src a, .card a:not(.go-btn) { color: #0050FF; }
+.copy-btn:hover { border-color: #0050FF; color: #0050FF; }
+.composer-box:focus-within { border-color: #0050FF; box-shadow: none; }
+.new-chat-btn { background: #FFD400; color: #222222; border-color: #FFD400; }
+.new-chat-btn:hover { background: #FFE34D; }
+
+/* 답변 말풍선 노란 선 제거 — 22:08 */
+.msg-ai .bubble { border-left: 0; }
+
+/* 헤더 로고 확대 — 22:12 */
+.brand-mark { width: 34px; height: 34px; flex-shrink: 0; }
+
+/* 드래그 선택 색 — 회색 말풍선(#F5F5F5) 위에서 선택이 안 보이던 문제 수정, 22:21 */
+::selection { background: #D9D9D9; color: #222222; }
+.msg-user .bubble::selection, .msg-user .bubble *::selection { background: #D9D9D9; color: #222222; }
+
+/* '꼭 필요한 조건' 칩: 노란 테두리 → 검정 채움 (가장 중요한 조건이라 가장 진하게) — 22:24 */
+.chip-must { background: #222222; border-color: #222222; color: #FFFFFF; }
+.example-btn:hover { border-color: #222222; }
+
+/* 내 말풍선만 파랑 → 노랑 (눈 피로) — 22:29. 버튼·링크 파랑은 유지 */
+.msg-user .bubble { background: #FFD400; color: #222222; border: 0; }
+
+/* 채팅:결과 비율 25:75 → 33:67 — 22:30 (좁은 화면은 최소 360px) */
+:root { --chat-w: clamp(360px, 33.333vw, 680px); }
+
+/* 덜 모던하게 — 22:32
+   1) 영문 표기: 넓은 자간 제거, 평범한 굵기
+   2) 결과판: 가운데 좁은 칼럼 → 왼쪽 정렬 넓은 칼럼, 여백 축소 */
+.brand-en { letter-spacing: 0; font-size: 12px; font-weight: 400; opacity: 1; margin-left: 6px; }
+.board { padding: var(--sp-6) var(--sp-6) var(--sp-8); }
+.board-inner { max-width: 1040px; margin: 0; gap: var(--sp-4); }

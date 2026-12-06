@@ -4,20 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>픽스펙 PICKSPEC — 잘 몰라도, 잘 살 수 있도록.</title>
-  <meta name="description" content="평소 말로 원하는 걸 말하면, 번개장터 중고 매물을 찾아 공식 스펙으로 확인하고 근거와 함께 추천해 드려요." />
+  <meta name="description" content="사고 싶은 물건을 평소 말로 입력하면, 번개장터 실제 중고 매물을 찾아 사양을 확인하고 근거와 함께 추천합니다." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%226%22%20fill%3D%22%23FFD400%22/%3E%3Cpath%20d%3D%22M20%2021v-2c0-7%2024-7%2024%200v2%22%20fill%3D%22none%22%20stroke%3D%22%23222222%22%20stroke-width%3D%223.5%22/%3E%3Cpath%20d%3D%22M14%2020h36l5%2038H9z%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2225%22%20width%3D%2236%22%20height%3D%221.6%22%20fill%3D%22%23FFD400%22/%3E%3Crect%20x%3D%2219%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%228%22%20fill%3D%22%23FFD400%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%228%22%20fill%3D%22%23FFD400%22/%3E%3Cpath%20d%3D%22M15%2037h22v5a11%2011%200%200%201-22%200z%22%20fill%3D%22%23FFD400%22/%3E%3Crect%20x%3D%2223.5%22%20y%3D%2251%22%20width%3D%225%22%20height%3D%225%22%20fill%3D%22%23FFD400%22/%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2248.5%22%20r%3D%2212%22%20fill%3D%22%2300A040%22%20stroke%3D%22%23FFD400%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M42.5%2048.5l4.5%204.5%208-8.5%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223.5%22/%3E%3C/svg%3E" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="픽스펙 처음으로">
-      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
-        <rect width="28" height="28" rx="6" fill="var(--c-primary)" />
-        <circle cx="12.5" cy="12.5" r="6" fill="none" stroke="var(--c-on-primary)" stroke-width="2.2" />
-        <path d="M17 17l4.5 4.5" stroke="var(--c-on-primary)" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M9.8 12.6l2 2 3.4-3.6" fill="none" stroke="var(--c-on-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#FFD400"/><path d="M20 21v-2c0-7 24-7 24 0v2" fill="none" stroke="#222222" stroke-width="3.5"/><path d="M14 20h36l5 38H9z" fill="#222222"/><rect x="14" y="25" width="36" height="1.6" fill="#FFD400"/><rect x="19" y="30" width="5" height="8" fill="#FFD400"/><rect x="28" y="30" width="5" height="8" fill="#FFD400"/><path d="M15 37h22v5a11 11 0 0 1-22 0z" fill="#FFD400"/><rect x="23.5" y="51" width="5" height="5" fill="#FFD400"/><circle cx="48.5" cy="48.5" r="12" fill="#00A040" stroke="#FFD400" stroke-width="3"/><path d="M42.5 48.5l4.5 4.5 8-8.5" fill="none" stroke="#FFFFFF" stroke-width="3.5"/></svg>
       <span class="brand-name">픽스펙<small class="brand-en">PICKSPEC</small></span>
     </a>
     <div class="topbar-note">
@@ -34,10 +29,10 @@
       <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions">
         <div class="chat-intro" id="chatIntro">
           <p class="intro-slogan">잘 몰라도, 잘 살 수 있도록.</p>
-          <h1>뭘 사고 싶은지,<br />평소 말로 얘기해 주세요</h1>
-          <p>스펙은 몰라도 괜찮아요. 쓰는 상황만 알려주시면 중고 매물을 찾아서 조건에 맞는지 확인해 드릴게요.</p>
+          <h1>사고 싶은 물건을<br />평소 말로 입력하세요</h1>
+          <p>사양은 몰라도 됩니다. 쓰는 상황과 예산만 적으면 번개장터 실제 매물을 찾아 조건에 맞는지 확인합니다.</p>
           <div class="examples" id="examples">
-            <p class="examples-label">이렇게 물어봐도 돼요</p>
+            <p class="examples-label">입력 예시</p>
             <button type="button" class="example-btn" data-example="노트북에 연결할 모니터 10만 원 안에서">
               노트북에 연결할 모니터 10만 원 안에서
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -73,20 +68,20 @@
 
         <!-- 아직 아무것도 묻지 않았을 때 -->
         <div class="idle" id="idle">
-          <h2>여기에 추천 결과가 정리돼요</h2>
-          <p>말씀하신 내용을 주문서로 정리하고, 지금 올라온 매물 중 조건에 맞는 것만 골라 근거와 함께 보여드려요.</p>
+          <h2>추천 결과</h2>
+          <p>입력한 내용을 조건으로 정리하고, 지금 올라온 매물 중 조건에 맞는 것을 근거와 함께 보여 줍니다.</p>
           <ol class="how">
             <li>
               <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h7M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-              <div><strong>주문서로 정리</strong><span>품목·예산·꼭 필요한 조건을 먼저 확인해요</span></div>
+              <div><strong>1. 조건 정리</strong><span>품목 · 예산 · 꼭 필요한 조건</span></div>
             </li>
             <li>
               <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-              <div><strong>실제 매물 찾기</strong><span>번개장터에 지금 올라온 중고 매물과 시세를 봐요</span></div>
+              <div><strong>2. 실제 매물 검색</strong><span>번개장터 현재 매물 · 시세</span></div>
             </li>
             <li>
               <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <div><strong>공식 스펙으로 확인</strong><span>조건마다 충족·불충족·확인 불가를 근거와 함께 알려드려요</span></div>
+              <div><strong>3. 사양 확인</strong><span>조건마다 충족 · 불충족 · 확인 불가와 근거 (공식 출처 우선)</span></div>
             </li>
           </ol>
         </div>
@@ -100,7 +95,7 @@
 
         <!-- 1. 주문서 요약 -->
         <section class="panel" id="specPanel" hidden aria-labelledby="specTitle">
-          <div class="section-title"><h2 id="specTitle">이렇게 이해했어요</h2><small>다르면 채팅으로 고쳐 주세요</small></div>
+          <div class="section-title"><h2 id="specTitle">정리한 조건</h2><small>틀리면 채팅으로 고쳐 주세요</small></div>
           <div id="spec"></div>
         </section>
 
@@ -112,7 +107,7 @@
 
         <!-- 3. 추천 카드 -->
         <section id="cardsSection" hidden aria-labelledby="cardsTitle">
-          <div class="section-title"><h2 id="cardsTitle">골라드린 매물</h2><small id="cardsCount"></small></div>
+          <div class="section-title"><h2 id="cardsTitle">추천 매물</h2><small id="cardsCount"></small></div>
           <div class="cards" id="cards"></div>
         </section>
 

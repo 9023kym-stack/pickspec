@@ -43,7 +43,7 @@
       const foot = document.querySelector('#spec .spec-foot');
       const hint = title && title.parentElement ? title.parentElement.querySelector('small') : null;
       const empty = data.spec.filled === false;
-      if (title) title.textContent = empty ? `${data.spec.category || ''} 고르는 기준을 찾아봤어요` : '이렇게 이해했어요';
+      if (title) title.textContent = empty ? `${data.spec.category || ''} 고르는 기준` : '정리한 조건';
       if (grid) grid.hidden = empty;
       if (foot) foot.hidden = empty;
       if (hint) hint.hidden = empty;

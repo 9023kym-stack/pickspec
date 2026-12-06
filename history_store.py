@@ -73,7 +73,8 @@ def _load_sync(user_id: str, session_id: str) -> dict | None:
 def _list_sync(user_id: str, limit: int) -> list[dict]:
     rows: list[dict] = []
     if BACKEND == "firestore":
-        q = _fs().collection(COLLECTION).where("user_id", "==", user_id).select(["session_id", "title", "updated_at"])
+        from google.cloud.firestore_v1.base_query import FieldFilter
+        q = _fs().collection(COLLECTION).where(filter=FieldFilter("user_id", "==", user_id)).select(["session_id", "title", "updated_at"])
         rows = [s.to_dict() for s in q.stream()]
     else:
         d = FILE_DIR / _safe(user_id)
